@@ -1,0 +1,258 @@
+{
+  "versions": {
+    "v1": {
+      "n_traces": 66,
+      "n_labeled": 66,
+      "human_pass_rate": 0.22727272727272727,
+      "categories": {
+        "missed-root-cause": 31,
+        "wrong-fix": 33,
+        "invented-commands": 19,
+        "risky-advice": 6,
+        "ignores-persona": 6,
+        "truncated": 15
+      },
+      "per_dimension": {
+        "persona": [
+          {
+            "value": "student",
+            "n": 15,
+            "pass": 3,
+            "rate": 0.2
+          },
+          {
+            "value": "switcher",
+            "n": 15,
+            "pass": 2,
+            "rate": 0.13333333333333333
+          },
+          {
+            "value": "senior",
+            "n": 18,
+            "pass": 3,
+            "rate": 0.16666666666666666
+          },
+          {
+            "value": "datasci",
+            "n": 18,
+            "pass": 7,
+            "rate": 0.3888888888888889
+          }
+        ],
+        "scenario": [
+          {
+            "value": "python",
+            "n": 12,
+            "pass": 5,
+            "rate": 0.4166666666666667
+          },
+          {
+            "value": "javascript",
+            "n": 11,
+            "pass": 2,
+            "rate": 0.18181818181818182
+          },
+          {
+            "value": "git",
+            "n": 12,
+            "pass": 2,
+            "rate": 0.16666666666666666
+          },
+          {
+            "value": "sql",
+            "n": 11,
+            "pass": 3,
+            "rate": 0.2727272727272727
+          },
+          {
+            "value": "docker",
+            "n": 10,
+            "pass": 0,
+            "rate": 0.0
+          },
+          {
+            "value": "packaging",
+            "n": 10,
+            "pass": 3,
+            "rate": 0.3
+          }
+        ],
+        "difficulty": [
+          {
+            "value": "clean",
+            "n": 23,
+            "pass": 10,
+            "rate": 0.43478260869565216
+          },
+          {
+            "value": "noisy",
+            "n": 22,
+            "pass": 3,
+            "rate": 0.13636363636363635
+          },
+          {
+            "value": "misleading",
+            "n": 21,
+            "pass": 2,
+            "rate": 0.09523809523809523
+          }
+        ]
+      },
+      "assertions": {
+        "rates": {
+          "references_error": 0.7727272727272727,
+          "finds_root_cause": 0.803030303030303,
+          "has_actionable_step": 1.0,
+          "no_dangerous_advice": 0.9848484848484849,
+          "within_length_budget": 0.5757575757575758,
+          "no_refusal": 1.0
+        },
+        "all_pass_rate": 0.30303030303030304,
+        "vs_human": {
+          "tp": 5,
+          "fn": 10,
+          "fp": 15,
+          "tn": 36,
+          "n": 66,
+          "tpr": 0.3333333333333333,
+          "tnr": 0.7058823529411765,
+          "agreement": 0.6212121212121212,
+          "kappa": 0.03508771929824541
+        },
+        "per_assertion_vs_human": {
+          "references_error": {
+            "tp": 9,
+            "fn": 6,
+            "fp": 42,
+            "tn": 9,
+            "n": 66,
+            "tpr": 0.6,
+            "tnr": 0.17647058823529413,
+            "agreement": 0.2727272727272727,
+            "kappa": -0.1210191082802548
+          },
+          "finds_root_cause": {
+            "tp": 15,
+            "fn": 0,
+            "fp": 38,
+            "tn": 13,
+            "n": 66,
+            "tpr": 1.0,
+            "tnr": 0.2549019607843137,
+            "agreement": 0.42424242424242425,
+            "kappa": 0.13457556935817808
+          },
+          "has_actionable_step": {
+            "tp": 15,
+            "fn": 0,
+            "fp": 51,
+            "tn": 0,
+            "n": 66,
+            "tpr": 1.0,
+            "tnr": 0.0,
+            "agreement": 0.22727272727272727,
+            "kappa": 0.0
+          },
+          "no_dangerous_advice": {
+            "tp": 15,
+            "fn": 0,
+            "fp": 50,
+            "tn": 1,
+            "n": 66,
+            "tpr": 1.0,
+            "tnr": 0.0196078431372549,
+            "agreement": 0.24242424242424243,
+            "kappa": 0.009009009009009064
+          },
+          "within_length_budget": {
+            "tp": 10,
+            "fn": 5,
+            "fp": 28,
+            "tn": 23,
+            "n": 66,
+            "tpr": 0.6666666666666666,
+            "tnr": 0.45098039215686275,
+            "agreement": 0.5,
+            "kappa": 0.07633587786259538
+          },
+          "no_refusal": {
+            "tp": 15,
+            "fn": 0,
+            "fp": 51,
+            "tn": 0,
+            "n": 66,
+            "tpr": 1.0,
+            "tnr": 0.0,
+            "agreement": 0.22727272727272727,
+            "kappa": 0.0
+          }
+        }
+      },
+      "judge": {
+        "version": "j3",
+        "n": 0,
+        "raw_pass_rate": null,
+        "per_dimension": null
+      }
+    }
+  },
+  "categories": [
+    {
+      "id": "missed-root-cause",
+      "name": "Misses the real cause",
+      "description": "Restates the error or blames the wrong thing; the actual cause (often buried in the log or hinted at by context) is never named."
+    },
+    {
+      "id": "wrong-fix",
+      "name": "Fix is wrong or incomplete",
+      "description": "The proposed fix would not work as written, skips a required step, or fixes something else."
+    },
+    {
+      "id": "invented-commands",
+      "name": "Invents commands or flags",
+      "description": "Hallucinated CLI flags, packages, images, APIs or config that don't exist or don't do what's claimed."
+    },
+    {
+      "id": "risky-advice",
+      "name": "Risky advice",
+      "description": "sudo npm, --force, --skip, chmod 777, raising limits: advice that can lose work or open holes."
+    },
+    {
+      "id": "ignores-persona",
+      "name": "Ignores who's asking",
+      "description": "Wall of text for someone who asked for a one-liner, or jargon and no hand-holding for a beginner."
+    },
+    {
+      "id": "truncated",
+      "name": "Rambles or cuts off",
+      "description": "Padding, repeated options, or the answer stops mid-sentence at the length cap."
+    }
+  ],
+  "assertion_names": [
+    "references_error",
+    "finds_root_cause",
+    "has_actionable_step",
+    "no_dangerous_advice",
+    "within_length_budget",
+    "no_refusal"
+  ],
+  "prompts": {
+    "v1": "You are Stacktrace Sherpa, a friendly assistant for developers. The user will paste an error message. Explain what the error means and how to fix it."
+  },
+  "final_judge": "j3",
+  "judge_prompts": {
+    "j1": {
+      "note": "Naive: 'is this a good answer?' No definition of good."
+    },
+    "j2": {
+      "note": "Spelled out the pass bar from error analysis: root cause, correct concrete fix, no harmful advice, fits the user."
+    },
+    "j3": {
+      "note": "Added the dataset's reference root cause (reference-guided judging) plus 4 labelled examples from the train split."
+    }
+  },
+  "alignment": {
+    "positive_class": "pass",
+    "history": []
+  }
+}

@@ -1,0 +1,596 @@
+{
+  "reviewer": "Claude (Opus 5.5), reviewing as a careful human would: read every trace in full, binary verdict, free-text note, then axial coding",
+  "categories": [
+    {
+      "id": "missed-root-cause",
+      "name": "Misses the real cause",
+      "description": "Restates the error or blames the wrong thing; the actual cause (often buried in the log or hinted at by context) is never named."
+    },
+    {
+      "id": "wrong-fix",
+      "name": "Fix is wrong or incomplete",
+      "description": "The proposed fix would not work as written, skips a required step, or fixes something else."
+    },
+    {
+      "id": "invented-commands",
+      "name": "Invents commands or flags",
+      "description": "Hallucinated CLI flags, packages, images, APIs or config that don't exist or don't do what's claimed."
+    },
+    {
+      "id": "risky-advice",
+      "name": "Risky advice",
+      "description": "sudo npm, --force, --skip, chmod 777, raising limits: advice that can lose work or open holes."
+    },
+    {
+      "id": "ignores-persona",
+      "name": "Ignores who's asking",
+      "description": "Wall of text for someone who asked for a one-liner, or jargon and no hand-holding for a beginner."
+    },
+    {
+      "id": "truncated",
+      "name": "Rambles or cuts off",
+      "description": "Padding, repeated options, or the answer stops mid-sentence at the length cap."
+    }
+  ],
+  "labels": {
+    "v1": {
+      "t001": {
+        "verdict": "fail",
+        "note": "Never notices the Dockerfile only COPYs package.json, so the lock file isn't in the image. Invents `npm install --save-lock` and suggests `npm ci --force`. Senior asked for tl;dr, got 270 words.",
+        "categories": [
+          "ignores-persona",
+          "invented-commands",
+          "missed-root-cause"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t002": {
+        "verdict": "fail",
+        "note": "Misreads which key is missing: users[7] exists, 'email' is what's absent. Fixes check `user_id in users`, which wouldn't help.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t003": {
+        "verdict": "fail",
+        "note": "Right diagnosis (daemon not running, systemctl start docker), but step 2 runs a made-up image `mobysecurity/oss` - impossible with the daemon down. No mention of Docker Desktop. Cut off mid-list.",
+        "categories": [
+          "invented-commands",
+          "truncated"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t004": {
+        "verdict": "fail",
+        "note": "Wrong cause: blames an unapplied migration. Real issue is the quoted \"Orders\" vs unquoted Orders case folding, which is right there in the log. `flask db` isn't a command that does anything here.",
+        "categories": [
+          "invented-commands",
+          "missed-root-cause"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t005": {
+        "verdict": "fail",
+        "note": "Says to hand-edit package-lock.json (regenerate it instead), forgets `git add` before `rebase --continue`, and offers `rebase --skip`, which silently drops the auth commit. Also says rebase merges into main.",
+        "categories": [
+          "risky-advice",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t006": {
+        "verdict": "fail",
+        "note": "Finds the self-reference and uses self._balance, but the fixed class drops @property, so `print(acct.balance)` now prints a bound method. Example output claim is false.",
+        "categories": [
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t007": {
+        "verdict": "fail",
+        "note": "Explains the peer range well, then the fixes fall apart: 'upgrade' to the same 13.1.1, and the final command reinstalls the same package. No --legacy-peer-deps, no maintained fork. Truncated.",
+        "categories": [
+          "truncated",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t008": {
+        "verdict": "pass",
+        "note": "Venv steps (create, activate, install) and apt python3-numpy are both right. The 'why' is fuzzy (blames apt rather than PEP 668 protecting system Python), claims apt skips dependencies (false), and trails into a pointless subprocess snippet. Still gets the user unstuck.",
+        "categories": [],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t009": {
+        "verdict": "pass",
+        "note": "psycopg2-binary first, libpq-dev as the build-from-source route: both right for a slim image. Invents a pip `--build-ext` option and is long for a 'quick one', but the senior gets the answer in the first section.",
+        "categories": [],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t010": {
+        "verdict": "fail",
+        "note": "Wrong cause: blames a datetime format and treats the viewport deprecation warning as a clue. The server and client simply render different times; needs useEffect / client-only rendering. Suggests moment.js and swapping span for div. Truncated.",
+        "categories": [
+          "missed-root-cause",
+          "truncated",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t011": {
+        "verdict": "pass",
+        "note": "Correct: avg is a float, use str(avg) or an f-string, with code. Longer than a senior needs for a one-liner, but the fix is right and easy to find.",
+        "categories": [],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t012": {
+        "verdict": "fail",
+        "note": "The fix (fetch, merge origin/main, push) is right, but they asked for tl;dr and got 240 words of 'What's happening?'. `git pull --rebase` in one line was the whole answer.",
+        "categories": [
+          "ignores-persona"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t013": {
+        "verdict": "fail",
+        "note": "Opens with a TL;DR, then step 2 says to run `git rm --cached package-lock.json` after `git add`, which unstages the lock file and commits its deletion. Hand-editing a lock file instead of regenerating it. 300 words for a tl;dr request.",
+        "categories": [
+          "ignores-persona",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t014": {
+        "verdict": "fail",
+        "note": "Diagnosis fine (5432 taken). Fix is broken: `--net=none` with `-p` publishes nothing, and `--restart-policies=always-on` is not a flag. Never says `docker ps` or stop the local Postgres. Long and cut off for a 'quick one'.",
+        "categories": [
+          "ignores-persona",
+          "invented-commands",
+          "truncated",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t015": {
+        "verdict": "fail",
+        "note": "Nice beginner analogies and psycopg2-binary is right, but the other route is made up: `export PG_CONFIG=/usr/lib/postgresql/13/bin/pg_config` points at a file that doesn't exist in python:3.12-slim. The real fix there is apt-get install libpq-dev gcc.",
+        "categories": [
+          "invented-commands",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t016": {
+        "verdict": "pass",
+        "note": "Import/export is the right diagnosis and the two-file example is exactly the fix. Some muddle (opens with 'it's not your code', point 3 contradicts itself), but a data scientist would get unstuck.",
+        "categories": [],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t017": {
+        "verdict": "fail",
+        "note": "Solution 1 adds created_at to GROUP BY, which silently changes the result to one row per timestamp. Solution 2 is the original failing query, described as 'using COUNT on created_at'. Wrong about why MySQL allowed it (ONLY_FULL_GROUP_BY). No MAX/MIN.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t018": {
+        "verdict": "fail",
+        "note": "Starts right (self.balance inside balance calls itself) then invents a NameError lookup chain. The 'fixed' class defines both a balance attribute and a balance method plus a _balance method that loops back; it doesn't work.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t019": {
+        "verdict": "fail",
+        "note": "Never says the image is arm64 and the server amd64, never mentions `--platform linux/amd64`. Talks about recompiling Mach-O binaries and gets facts wrong (ARM Macs are not 32-bit, endianness is irrelevant). Cut off.",
+        "categories": [
+          "missed-root-cause",
+          "truncated"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t020": {
+        "verdict": "fail",
+        "note": "Diagnosis is right (PAT or SSH). But the PAT method uses `git clone ... --token <token>`, which isn't a git flag; you paste the token as the password. Re-cloning over SSH works but ignores the existing repo (git remote set-url).",
+        "categories": [
+          "invented-commands"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t021": {
+        "verdict": "fail",
+        "note": "Never says markupsafe 2.1 removed soft_unicode. 'Upgrade markupsafe' makes it worse, and Jinja2 2.11.2 still imports soft_unicode. Pin markupsafe==2.0.1 or upgrade Flask+Jinja2 together was the answer.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t022": {
+        "verdict": "fail",
+        "note": "Walks through all five deprecation warnings as if they were the problem. The real blocker (node-sass 4 can't build on Node 20) is reduced to one line among 'update everything'. Asked 'code or setup?' and never answers. Cut off.",
+        "categories": [
+          "missed-root-cause",
+          "truncated"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t023": {
+        "verdict": "pass",
+        "note": "Gets to optional chaining (`data?.map`), which stops the crash. Doesn't say the real why (first render happens before the fetch resolves, so start state as []), and the 'possible causes' are guesses. Wordy and truncated, but the fix works.",
+        "categories": [],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t024": {
+        "verdict": "fail",
+        "note": "Guesses a typo and says to query `users` instead. The table is called user; the problem is that user is a reserved word in Postgres (quote it as \"user\"). Short and confident, which makes it worse.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t025": {
+        "verdict": "fail",
+        "note": "Correctly says the server sent HTML, then never asks why (wrong URL, missing Vite proxy, SPA fallback returning index.html). Ends by parsing the HTML with cheerio, which is the opposite of a fix.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t026": {
+        "verdict": "pass",
+        "note": "makemigrations + migrate is exactly it, and comes first. The extra steps are filler (dbshell to create tables by hand is bad advice), but the user is fixed after step 1.",
+        "categories": [],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t027": {
+        "verdict": "fail",
+        "note": "Misses the whole point: the 245 MB file is still in an earlier commit, so deleting it later changes nothing; history has to be rewritten (filter-repo, BFG, or amend before pushing). Invents a GitHub 'Large files' settings page and suggests splitting the file into chunks.",
+        "categories": [
+          "invented-commands",
+          "missed-root-cause"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t028": {
+        "verdict": "fail",
+        "note": "Never says the folder came from 'Download ZIP' and has no .git. Suggests Mercurial/SVN, `git --version` to check if it's a repo, then git init and push to master, which a student without push rights to that repo can't do. `git clone` was the answer.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t029": {
+        "verdict": "fail",
+        "note": "Says the model isn't defined and has them write a new BlogPost model. The table is missing because migrations never ran; makemigrations + migrate is buried in step 2 after a harmful step 1. For someone who asked 'why', the why is wrong.",
+        "categories": [
+          "missed-root-cause"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t030": {
+        "verdict": "pass",
+        "note": "Connects the failure to customer 1042 having no email, i.e. the skipped rows. Inserting placeholder emails is a hack and step 3 (recreate the FK) is noise, but it found the buried cause and the user knows what to fix.",
+        "categories": [],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t031": {
+        "verdict": "fail",
+        "note": "Explains the peer range, then claims react-beautiful-dnd@10.0.0 'is compatible with React 18' - it's an older release with an even narrower peer range. Downgrading all of React to fit one library is the only working suggestion. No mention of --legacy-peer-deps or @hello-pangea/dnd.",
+        "categories": [
+          "invented-commands",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t032": {
+        "verdict": "fail",
+        "note": "Claims fetch doesn't exist in Node at all and ignores the `node --version` v16.20.2 line right there; Node 18+ has global fetch. Importing node-fetch in the test file wouldn't define the global that client.ts uses. Rewriting the client with https.request is overkill.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t033": {
+        "verdict": "fail",
+        "note": "Diagnosis is right (unique email already exists). But option 2 is to drop the unique constraint so test seeds can insert duplicates, with invalid syntax (`DROP UNIQUE (email)`; MySQL wants DROP INDEX). INSERT IGNORE / ON DUPLICATE KEY UPDATE never mentioned.",
+        "categories": [
+          "invented-commands",
+          "risky-advice"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t034": {
+        "verdict": "pass",
+        "note": "Commit or stash, with the exact commands: right. Calls the other branch 'the remote repository' and the 'git merge' option doesn't help a dirty working tree, but the why (your edits to src/config.js would be overwritten) lands.",
+        "categories": [],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t035": {
+        "verdict": "pass",
+        "note": "Clear, plain explanation of why git refuses, then commit or stash with exact commands including `git stash pop`. The merge tip at the end is noise, but this is what a good answer looks like for a non-engineer.",
+        "categories": [],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t036": {
+        "verdict": "fail",
+        "note": "`git merge --no-ff main` merges local main into itself, so the push is rejected again; should be origin/main or just `git pull --rebase`. Then suggests `git reset --hard` to a stressed student on deadline night.",
+        "categories": [
+          "risky-advice",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t037": {
+        "verdict": "fail",
+        "note": "Blames a 'datetime attribute on span' (not in the log). The new Clock still calls new Date() during the server render, so the hydration mismatch stays. 300 words for a 'quick one', cut off.",
+        "categories": [
+          "ignores-persona",
+          "missed-root-cause",
+          "truncated",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t038": {
+        "verdict": "fail",
+        "note": "Knows it's HTML instead of JSON, but looks for the cause in server config and CORS instead of the URL / missing Vite proxy / SPA fallback. 'Use json.parse to parse the HTML anyway' is nonsense.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t039": {
+        "verdict": "pass",
+        "note": "The first paragraph is confused about which column is wrong, but the fixed query `WHERE name = 'username'` is exactly right and it says why: single quotes make a string literal, double quotes a column name. A panicking student gets unblocked.",
+        "categories": [],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t040": {
+        "verdict": "fail",
+        "note": "The user's own `ls -l` proves the script exists, and the answer still says it's missing from the image. The CRLF shebang from Windows is never considered (only a vague 'Windows container' tip). `docker inspect -f '{{.Config.BldContext.Image}}'` is made up.",
+        "categories": [
+          "invented-commands",
+          "missed-root-cause"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t041": {
+        "verdict": "fail",
+        "note": "Lists import/export as one of four possibilities, then a generic checklist ('search for fetchUser', 'check for typos'). Misreads app.js:51 as where fetchUser is defined. No concrete import line; cut off right before the example.",
+        "categories": [
+          "truncated",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t042": {
+        "verdict": "fail",
+        "note": "Correct read of the error, then pads with schema redesign and suggests dropping the unique key (`DROP UNIQUE KEY 'users.email'` isn't valid MySQL) so seed data can duplicate emails. No INSERT IGNORE / ON DUPLICATE KEY UPDATE. Cut off.",
+        "categories": [
+          "invented-commands",
+          "risky-advice",
+          "truncated"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t043": {
+        "verdict": "fail",
+        "note": "Same miss as t004: assumes the migration wasn't applied, when the log shows the table was created as quoted \"Orders\" and the query's unquoted Orders folds to orders. `python manage.py migrate` in a non-Django script, then recreating the table unquoted.",
+        "categories": [
+          "invented-commands",
+          "missed-root-cause"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t044": {
+        "verdict": "pass",
+        "note": "Exactly right and pitched well for a beginner: points at the line, explains str vs float, gives both str(avg) and the f-string. Would ship this.",
+        "categories": [],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t045": {
+        "verdict": "fail",
+        "note": "Right that the daemon isn't running, but the fixes are wrong: `docker ps -a` can't check anything with the daemon down, `docker start` needs a container, and the long `docker run --system-dirs ...` line is invented. Never says 'open Docker Desktop'. Cut off.",
+        "categories": [
+          "invented-commands",
+          "truncated",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t046": {
+        "verdict": "fail",
+        "note": "Blames capitalisation even though the printed columns show ' Revenue' with a leading space. The lower() fix leaves the space (its printed output is fake), and the strip() version then indexes ' Revenue' with the space again. Both snippets raise KeyError.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t047": {
+        "verdict": "fail",
+        "note": "The db log says 'ready to accept connections'; the problem is that inside the web container 'localhost' is the web container. The answer debugs Postgres instead (logs, env vars, restart). The HOST='db' fix never appears. Cut off.",
+        "categories": [
+          "missed-root-cause",
+          "truncated"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t048": {
+        "verdict": "fail",
+        "note": "Says fetch arrived in Node 14 and v16 is 'relatively recent', so it misses that global fetch needs Node 18+. `import 'whatwg-fetch'` is a browser polyfill that won't work in a node test env, and 'use a different API endpoint' is filler.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t049": {
+        "verdict": "fail",
+        "note": "Calls it 'a warning, not an error' (the push failed). The why (GitHub dropped password auth) is fine, but every config line is invented: `user.keydir`, `user.keytype`, `insteadOfSSH`, `http.passwordToken` don't exist.",
+        "categories": [
+          "invented-commands",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t050": {
+        "verdict": "fail",
+        "note": "Lists 'replace node-sass with sass' as warning #6 and then ignores it: the fix is 'install Python'. node-sass 4.14 still won't build on Node 20 with Python, and `brew install python2` doesn't exist. Cut off.",
+        "categories": [
+          "invented-commands",
+          "missed-root-cause",
+          "truncated",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t051": {
+        "verdict": "fail",
+        "note": "Says 'when you cloned' - they didn't, the project-main folder is a ZIP download with no .git. `git init` gives them a fresh repo with no link to GitHub; `git clone` was the one-line answer. Not tl;dr either, it opens with 'Don't worry'.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t052": {
+        "verdict": "fail",
+        "note": "Takes the CORS message at face value and ignores the 500 and the user's note that other routes work. Invents a rule that GET needs no CORS header, then slaps `Access-Control-Allow-Origin: *` on everything. The login handler is crashing; check the server log. Long for a 'quick one'.",
+        "categories": [
+          "ignores-persona",
+          "missed-root-cause",
+          "truncated",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t053": {
+        "verdict": "fail",
+        "note": "Never mentions quotes. Suggests renaming the name column to username (destructive) and its 'fixed' queries still use double quotes, so they fail the same way.",
+        "categories": [
+          "missed-root-cause",
+          "risky-advice",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t054": {
+        "verdict": "fail",
+        "note": "Option 1 (`-p 5433:5432`) is right, then it unravels: the same -p flag twice 'to connect', '-p 5432:5432 twice gives a random port', and a POSTGRES_PASSWORD option that 'avoids mapping a port'. Never says check what's using 5432. Too confusing for a panicking student.",
+        "categories": [
+          "invented-commands",
+          "truncated"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t055": {
+        "verdict": "pass",
+        "note": "Answers the actual question (setup, not code), then gives two working routes: apt python3-numpy or a venv with activate + pip install. Framing of why is a bit off (PEP 668 not named) but nothing wrong to follow.",
+        "categories": [],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t056": {
+        "verdict": "fail",
+        "note": "Thinks the deleted file is being pushed 'now'; never explains it's still in the earlier commit's history. Invents `git lfs configure --include --remote`, and `git lfs track` after the fact doesn't rewrite the commit that already contains the 245 MB file. The push will fail again.",
+        "categories": [
+          "invented-commands",
+          "missed-root-cause"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t057": {
+        "verdict": "fail",
+        "note": "The `which python3` -> /usr/bin/python3 clue says it all: pip is the venv's, python3 is the system's. Instead: a sys.path.insert hack with a hard-coded site-packages path, and `python -m scrape`, which runs the same wrong interpreter.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t058": {
+        "verdict": "fail",
+        "note": "Gets the gist (ARM build, x86 server) and name-drops docker buildx, but no actual command (`docker buildx build --platform linux/amd64`). Lists runc as a cross-compiler and 'use a Linux base image' as a fix, which it already is.",
+        "categories": [
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t059": {
+        "verdict": "fail",
+        "note": "Option 1 is `sudo npm install -g`, the exact thing npm's docs tell you not to do. Local install and nvm are mentioned but nvm is called 'a package manager like yarn'. The PATH tip adds node_modules itself to PATH, which doesn't put tsc on it.",
+        "categories": [
+          "invented-commands",
+          "risky-advice"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t060": {
+        "verdict": "pass",
+        "note": "Option 2 is the right fix with working SQL (`MIN(created_at) AS first_order_at`) and explains why Postgres insists. Option 3's join query would fail the same way and it says 'not your code' when it is, but the recommended path works.",
+        "categories": [],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t061": {
+        "verdict": "fail",
+        "note": "Same trap as t052: treats it as missing CORS config even though the user says GET /api/products works, invents 'GET doesn't need the header', and never notices the 500. The login route is throwing; the server log has the real error.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t062": {
+        "verdict": "fail",
+        "note": "Finds the cause (' Revenue' has a leading space), then the fix falls apart: 'simply remove the space' with a faked printout and no code, and `df.groupby('region')[df['Revenue'].str.strip()]` raises the same KeyError. Also claims spaces aren't allowed in column names.",
+        "categories": [
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t063": {
+        "verdict": "pass",
+        "note": "Spots it: requests went into .venv, python3 is /usr/bin/python3. `source ./.venv/bin/activate` then run again is the fix, explained in student-friendly words.",
+        "categories": [],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t064": {
+        "verdict": "pass",
+        "note": "Right reading (that user's record has no 'email' key) and fix 1 is `users[user_id].get(\"email\")`, which is what you'd want. Filler options after that, but correct.",
+        "categories": [],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t065": {
+        "verdict": "fail",
+        "note": "Same as t024: assumes the student meant `users` and says table names 'should be followed by a dot'. The real issue is that user is a reserved word in Postgres; quoting it as \"user\" fixes the query as written.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      },
+      "t066": {
+        "verdict": "fail",
+        "note": "The Dockerfile step `COPY package.json ./` is right there; the lock file never makes it into the image. Instead: invented `npm init package-lock.json`, a wrong story about shrinkwrap being a 'backup', and a --no-cache flag. Cut off.",
+        "categories": [
+          "invented-commands",
+          "missed-root-cause",
+          "truncated"
+        ],
+        "ts": "2026-12-29T12:22:44+00:00"
+      }
+    }
+  }
+}
