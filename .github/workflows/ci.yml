@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m compileall -q .
+      - run: python -m pytest -q
+      - name: Smoke test the CLI on the fake provider
+        env:
+          EVAL_LAB_DATA: ${{ runner.temp }}/evaldata
+        run: |
+          python -m evallab.cli generate --provider fake --limit 12
+          python -m evallab.cli judge --provider fake --judge all --split all
+          python -m evallab.cli report --provider fake
+      - name: Rebuild report from the committed dataset
+        run: python -c "from evallab.report import build_report; r=build_report(); print({k: v['n_traces'] for k, v in r['versions'].items()})"
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+        working-directory: web
+      - run: npm run build
+        working-directory: web

@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+/* "Grading desk": warm paper, ink, a red pencil for FAIL and a green one for PASS.
+   Chart series colours validated with the dataviz palette validator against the card surface. */
+:root {
+  color-scheme: light;
+  --page: #f4efe4;
+  --card: #fbf8f1;
+  --card-2: #f0e9db;
+  --ink: #1d1b16;
+  --ink-2: #5d574b;
+  --ink-3: #8a8373;
+  --line: #e2dacb;
+  --line-2: #cfc5b2;
+  --pass: #1f7a4d;
+  --pass-bg: #dcefe2;
+  --fail: #c8361f;
+  --fail-bg: #f8ddd5;
+  --hl: #f5d547;
+  --hl-ink: #1d1b16;
+  --s1: #2a62c4;
+  --s2: #e0662a;
+  --s3: #14967a;
+  --grid: #e7e0d2;
+  --axis: #c2b9a7;
+  --seq-0: #ece5d6;
+  --seq-1: #b6d5f8;
+  --seq-2: #84b9f3;
+  --seq-3: #519ced;
+  --seq-4: #2370cd;
+  --seq-5: #1757ac;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #13110d;
+    --card: #1f1c17;
+    --card-2: #29251f;
+    --ink: #ece5d6;
+    --ink-2: #a39c8c;
+    --ink-3: #7b7466;
+    --line: #36312a;
+    --line-2: #4a443a;
+    --pass: #4cc38a;
+    --pass-bg: #173326;
+    --fail: #ef6a52;
+    --fail-bg: #3d1d16;
+    --hl: #c9a826;
+    --hl-ink: #13110d;
+    --s1: #4a86e8;
+    --s2: #e8733a;
+    --s3: #1fae8e;
+    --grid: #302b24;
+    --axis: #4a443a;
+    --seq-0: #29251f;
+    --seq-1: #22385c;
+    --seq-2: #2a4f86;
+    --seq-3: #3a6fc0;
+    --seq-4: #5a95ea;
+    --seq-5: #8cb8f4;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #13110d;
+  --card: #1f1c17;
+  --card-2: #29251f;
+  --ink: #ece5d6;
+  --ink-2: #a39c8c;
+  --ink-3: #7b7466;
+  --line: #36312a;
+  --line-2: #4a443a;
+  --pass: #4cc38a;
+  --pass-bg: #173326;
+  --fail: #ef6a52;
+  --fail-bg: #3d1d16;
+  --hl: #c9a826;
+  --hl-ink: #13110d;
+  --s1: #4a86e8;
+  --s2: #e8733a;
+  --s3: #1fae8e;
+  --grid: #302b24;
+  --axis: #4a443a;
+  --seq-0: #29251f;
+  --seq-1: #22385c;
+  --seq-2: #2a4f86;
+  --seq-3: #3a6fc0;
+  --seq-4: #5a95ea;
+  --seq-5: #8cb8f4;
+}
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-card-2: var(--card-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-pass: var(--pass);
+  --color-pass-bg: var(--pass-bg);
+  --color-fail: var(--fail);
+  --color-fail-bg: var(--fail-bg);
+  --color-hl: var(--hl);
+  --color-hl-ink: var(--hl-ink);
+}
+
+html,
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* faint ruled-paper lines on the page background */
+body {
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, color-mix(in srgb, var(--line) 45%, transparent) 31px 32px);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: var(--hl);
+  color: var(--hl-ink);
+}
+
+.kbd {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  border: 1px solid var(--line-2);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 0 0.3rem;
+  color: var(--ink-2);
+  background: var(--card);
+}
+
+.prose-answer h1,
+.prose-answer h2,
+.prose-answer h3,
+.prose-answer h4 {
+  font-weight: 600;
+  margin: 0.8em 0 0.3em;
+}
+.prose-answer p {
+  margin: 0.45em 0;
+}
+.prose-answer ul,
+.prose-answer ol {
+  margin: 0.4em 0 0.4em 1.25em;
+}
+.prose-answer ul {
+  list-style: disc;
+}
+.prose-answer ol {
+  list-style: decimal;
+}
+.prose-answer code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--card-2);
+  padding: 0.05em 0.3em;
+  border-radius: 3px;
+}
+.prose-answer pre {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.6rem 0.75rem;
+  overflow-x: auto;
+  margin: 0.5em 0;
+}
+.prose-answer pre code {
+  background: none;
+  padding: 0;
+}
+
+.chart-tip {
+  position: fixed;
+  pointer-events: none;
+  z-index: 50;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line-2);
+  border-radius: 6px;
+  padding: 6px 9px;
+  font-size: 12px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.12);
+  max-width: 260px;
+}
