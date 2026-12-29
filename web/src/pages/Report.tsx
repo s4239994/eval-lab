@@ -22,7 +22,7 @@ function Stat({ label, value, sub, suffix = '%' }: { label: string; value: numbe
     <div className="rounded-xl border border-line bg-card p-4">
       <div className="text-xs text-ink-2">{label}</div>
       <div className="mt-1 font-display text-4xl font-semibold">
-        {value == null ? '–' : <CountUp to={suffix === '%' ? Math.round(value * 100) : value} suffix={suffix} duration={1.2} />}
+        {value == null ? '–' : <CountUp to={suffix === '%' ? Math.round(value * 100) : value} suffix={suffix} duration={1.2} trigger="load" />}
       </div>
       {sub && <div className="mt-1 text-xs text-ink-3">{sub}</div>}
     </div>
@@ -65,7 +65,7 @@ export default function Report() {
         <Stat label={`Judge ${rep.final_judge} TNR (held-out)`} value={finalTest?.tnr} sub="catches the failures" />
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-2">
         <ChartCard
           title="Failure modes: before and after the prompt fix"
           subtitle={`Failed traces per category, from axial coding of human notes. v1: ${failsV1} failures${v2 ? `, v2: ${failsV2}` : ''}.`}
@@ -116,7 +116,7 @@ export default function Report() {
         </ChartCard>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[1fr_1.4fr]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
         <ChartCard
           title={`Judge ${rep.final_judge} vs human, held-out test`}
           subtitle={
@@ -217,7 +217,7 @@ export default function Report() {
         </div>
       </ChartCard>
 
-      <section className="grid gap-5 lg:grid-cols-2">
+      <section className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-2">
         {Object.entries(rep.prompts).map(([v, p]) => (
           <div key={v} className="rounded-xl border border-line bg-card p-4">
             <h3 className="mb-2 font-display text-lg font-semibold">App system prompt {v}</h3>

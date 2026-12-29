@@ -109,7 +109,7 @@ export default function Review() {
   })
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[17rem_1fr]">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[17rem_minmax(0,1fr)]">
       {/* sidebar */}
       <aside className={`${showList ? 'block' : 'hidden'} lg:block`}>
         <div className="sticky top-4 rounded-xl border border-line bg-card p-3">

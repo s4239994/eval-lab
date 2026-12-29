@@ -53,16 +53,21 @@ export default function PairedBars({
               <div className="mb-0.5 text-xs text-ink-2 group-hover:text-ink">{d.label}</div>
               <div className="flex flex-col gap-[2px]">
                 {[d.a, d.b].map((v, i) => (
-                  <div key={i} className="flex items-center gap-2">
-                    <div className="relative h-[12px] flex-1">
+                  <div key={i} className="relative h-[12px] pr-12">
+                    <div className="relative h-full">
                       {v != null && (
                         <div
                           className="absolute inset-y-0 left-0 rounded-r-[4px] group-hover:brightness-110"
                           style={{ width: `${Math.max((v / top) * 100, v ? 0.8 : 0)}%`, background: colors[i] }}
                         />
                       )}
+                      <span
+                        className="absolute top-1/2 -translate-y-1/2 pl-1.5 text-[11px] leading-none tabular-nums text-ink-2"
+                        style={{ left: `${v == null ? 0 : (v / top) * 100}%` }}
+                      >
+                        {v == null ? '–' : format(v)}
+                      </span>
                     </div>
-                    <span className="w-10 shrink-0 text-right text-[11px] tabular-nums text-ink-2">{v == null ? '–' : format(v)}</span>
                   </div>
                 ))}
               </div>

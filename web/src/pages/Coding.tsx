@@ -45,7 +45,7 @@ export default function Coding() {
   }
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[1fr_24rem]">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_24rem]">
       <section className="min-w-0">
         <div className="mb-3 flex flex-wrap items-center gap-2">
           {versions.map((v) => (

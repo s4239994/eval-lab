@@ -28,7 +28,7 @@ export default function App() {
   }, [])
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
+    <div className="mx-auto max-w-7xl overflow-x-clip px-4 pb-16 sm:px-6">
       <header className="flex flex-wrap items-end gap-x-6 gap-y-2 pt-8 pb-5">
         <div>
           <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">
@@ -39,7 +39,7 @@ export default function App() {
             messages (<span className="font-mono text-xs">llama3.2:3b</span>). Hamel Husain's method, with real data.
           </p>
         </div>
-        <div className="ml-auto flex flex-wrap items-center gap-2 text-xs">
+        <div className="flex flex-wrap items-center gap-2 text-xs sm:ml-auto">
           <span
             className={`rounded-full px-2 py-0.5 font-mono ${mode === 'api' ? 'bg-pass-bg text-pass' : 'bg-card-2 text-ink-2'}`}
             title={mode === 'api' ? 'Labels are saved to data/labels.json' : 'Labels are saved in this browser only'}
@@ -66,11 +66,11 @@ export default function App() {
           <a
             key={t.id}
             href={`#${t.id}`}
-            className={`group rounded-xl border px-3 py-2 transition sm:px-4 ${tab === t.id ? 'border-ink bg-card shadow-[3px_3px_0_var(--ink)]' : 'border-line bg-card/60 hover:border-line-2'}`}
+            className={`group min-w-0 rounded-xl border px-2.5 py-2 transition sm:px-4 ${tab === t.id ? 'border-ink bg-card shadow-[3px_3px_0_var(--ink)]' : 'border-line bg-card/60 hover:border-line-2'}`}
           >
             <div className="flex items-baseline gap-2">
               <span className={`font-display text-xl font-bold ${tab === t.id ? 'text-fail' : 'text-ink-3'}`}>{t.n}</span>
-              <span className="text-sm font-semibold">{t.label}</span>
+              <span className="truncate text-xs font-semibold sm:text-sm">{t.label}</span>
             </div>
             <div className="hidden text-xs text-ink-3 sm:block">{t.hint}</div>
           </a>

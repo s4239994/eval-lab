@@ -23,7 +23,9 @@ jobs:
           python -m evallab.cli judge --provider fake --judge all --split all
           python -m evallab.cli report --provider fake
       - name: Rebuild report from the committed dataset
-        run: python -c "from evallab.report import build_report; r=build_report(); print({k: v['n_traces'] for k, v in r['versions'].items()})"
+        run: |
+          python -m evallab.cli report
+          git diff --stat -- data web/public/data
 
   web:
     runs-on: ubuntu-latest

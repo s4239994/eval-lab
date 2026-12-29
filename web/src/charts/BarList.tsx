@@ -50,14 +50,19 @@ export default function BarList({
             onBlur={hide}
           >
             <div className="mb-0.5 text-xs text-ink-2 group-hover:text-ink group-focus:text-ink">{d.label}</div>
-            <div className="flex items-center gap-2">
-              <div className="relative h-[18px] flex-1">
+            <div className="relative h-[18px] pr-12">
+              <div className="relative h-full">
                 <div
                   className="absolute inset-y-0 left-0 rounded-r-[4px] transition-[filter] group-hover:brightness-110"
                   style={{ width: `${Math.max(w, d.value ? 0.8 : 0)}%`, background: color }}
                 />
+                <span
+                  className="absolute top-1/2 -translate-y-1/2 pl-1.5 text-xs font-medium tabular-nums"
+                  style={{ left: `${w}%` }}
+                >
+                  {format(d.value)}
+                </span>
               </div>
-              <span className="w-10 shrink-0 text-right text-xs font-medium tabular-nums">{format(d.value)}</span>
             </div>
           </div>
         )
