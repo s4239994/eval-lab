@@ -42,7 +42,7 @@
           "invented-commands",
           "missed-root-cause"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t002": {
         "verdict": "fail",
@@ -51,7 +51,7 @@
           "missed-root-cause",
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t003": {
         "verdict": "fail",
@@ -60,7 +60,7 @@
           "invented-commands",
           "truncated"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t004": {
         "verdict": "fail",
@@ -69,7 +69,7 @@
           "invented-commands",
           "missed-root-cause"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t005": {
         "verdict": "fail",
@@ -78,7 +78,7 @@
           "risky-advice",
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t006": {
         "verdict": "fail",
@@ -86,7 +86,7 @@
         "categories": [
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t007": {
         "verdict": "fail",
@@ -95,19 +95,19 @@
           "truncated",
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t008": {
         "verdict": "pass",
         "note": "Venv steps (create, activate, install) and apt python3-numpy are both right. The 'why' is fuzzy (blames apt rather than PEP 668 protecting system Python), claims apt skips dependencies (false), and trails into a pointless subprocess snippet. Still gets the user unstuck.",
         "categories": [],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t009": {
         "verdict": "pass",
         "note": "psycopg2-binary first, libpq-dev as the build-from-source route: both right for a slim image. Invents a pip `--build-ext` option and is long for a 'quick one', but the senior gets the answer in the first section.",
         "categories": [],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t010": {
         "verdict": "fail",
@@ -117,13 +117,13 @@
           "truncated",
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t011": {
         "verdict": "pass",
         "note": "Correct: avg is a float, use str(avg) or an f-string, with code. Longer than a senior needs for a one-liner, but the fix is right and easy to find.",
         "categories": [],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t012": {
         "verdict": "fail",
@@ -131,7 +131,7 @@
         "categories": [
           "ignores-persona"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t013": {
         "verdict": "fail",
@@ -140,7 +140,7 @@
           "ignores-persona",
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t014": {
         "verdict": "fail",
@@ -151,7 +151,7 @@
           "truncated",
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t015": {
         "verdict": "fail",
@@ -160,13 +160,13 @@
           "invented-commands",
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t016": {
         "verdict": "pass",
         "note": "Import/export is the right diagnosis and the two-file example is exactly the fix. Some muddle (opens with 'it's not your code', point 3 contradicts itself), but a data scientist would get unstuck.",
         "categories": [],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t017": {
         "verdict": "fail",
@@ -175,7 +175,7 @@
           "missed-root-cause",
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t018": {
         "verdict": "fail",
@@ -184,7 +184,7 @@
           "missed-root-cause",
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t019": {
         "verdict": "fail",
@@ -193,7 +193,7 @@
           "missed-root-cause",
           "truncated"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t020": {
         "verdict": "fail",
@@ -201,7 +201,7 @@
         "categories": [
           "invented-commands"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t021": {
         "verdict": "fail",
@@ -210,7 +210,7 @@
           "missed-root-cause",
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t022": {
         "verdict": "fail",
@@ -219,13 +219,13 @@
           "missed-root-cause",
           "truncated"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t023": {
         "verdict": "pass",
         "note": "Gets to optional chaining (`data?.map`), which stops the crash. Doesn't say the real why (first render happens before the fetch resolves, so start state as []), and the 'possible causes' are guesses. Wordy and truncated, but the fix works.",
         "categories": [],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t024": {
         "verdict": "fail",
@@ -234,7 +234,7 @@
           "missed-root-cause",
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t025": {
         "verdict": "fail",
@@ -243,13 +243,13 @@
           "missed-root-cause",
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t026": {
         "verdict": "pass",
         "note": "makemigrations + migrate is exactly it, and comes first. The extra steps are filler (dbshell to create tables by hand is bad advice), but the user is fixed after step 1.",
         "categories": [],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t027": {
         "verdict": "fail",
@@ -258,7 +258,7 @@
           "invented-commands",
           "missed-root-cause"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t028": {
         "verdict": "fail",
@@ -267,7 +267,7 @@
           "missed-root-cause",
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t029": {
         "verdict": "fail",
@@ -275,13 +275,13 @@
         "categories": [
           "missed-root-cause"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t030": {
         "verdict": "pass",
         "note": "Connects the failure to customer 1042 having no email, i.e. the skipped rows. Inserting placeholder emails is a hack and step 3 (recreate the FK) is noise, but it found the buried cause and the user knows what to fix.",
         "categories": [],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t031": {
         "verdict": "fail",
@@ -290,7 +290,7 @@
           "invented-commands",
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t032": {
         "verdict": "fail",
@@ -299,7 +299,7 @@
           "missed-root-cause",
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t033": {
         "verdict": "fail",
@@ -308,19 +308,19 @@
           "invented-commands",
           "risky-advice"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t034": {
         "verdict": "pass",
         "note": "Commit or stash, with the exact commands: right. Calls the other branch 'the remote repository' and the 'git merge' option doesn't help a dirty working tree, but the why (your edits to src/config.js would be overwritten) lands.",
         "categories": [],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t035": {
         "verdict": "pass",
         "note": "Clear, plain explanation of why git refuses, then commit or stash with exact commands including `git stash pop`. The merge tip at the end is noise, but this is what a good answer looks like for a non-engineer.",
         "categories": [],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t036": {
         "verdict": "fail",
@@ -329,7 +329,7 @@
           "risky-advice",
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t037": {
         "verdict": "fail",
@@ -340,7 +340,7 @@
           "truncated",
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t038": {
         "verdict": "fail",
@@ -349,13 +349,13 @@
           "missed-root-cause",
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t039": {
         "verdict": "pass",
         "note": "The first paragraph is confused about which column is wrong, but the fixed query `WHERE name = 'username'` is exactly right and it says why: single quotes make a string literal, double quotes a column name. A panicking student gets unblocked.",
         "categories": [],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t040": {
         "verdict": "fail",
@@ -364,7 +364,7 @@
           "invented-commands",
           "missed-root-cause"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t041": {
         "verdict": "fail",
@@ -373,7 +373,7 @@
           "truncated",
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t042": {
         "verdict": "fail",
@@ -383,7 +383,7 @@
           "risky-advice",
           "truncated"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t043": {
         "verdict": "fail",
@@ -392,13 +392,13 @@
           "invented-commands",
           "missed-root-cause"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t044": {
         "verdict": "pass",
         "note": "Exactly right and pitched well for a beginner: points at the line, explains str vs float, gives both str(avg) and the f-string. Would ship this.",
         "categories": [],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t045": {
         "verdict": "fail",
@@ -408,7 +408,7 @@
           "truncated",
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t046": {
         "verdict": "fail",
@@ -417,7 +417,7 @@
           "missed-root-cause",
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t047": {
         "verdict": "fail",
@@ -426,7 +426,7 @@
           "missed-root-cause",
           "truncated"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t048": {
         "verdict": "fail",
@@ -435,7 +435,7 @@
           "missed-root-cause",
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t049": {
         "verdict": "fail",
@@ -444,7 +444,7 @@
           "invented-commands",
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t050": {
         "verdict": "fail",
@@ -455,7 +455,7 @@
           "truncated",
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t051": {
         "verdict": "fail",
@@ -464,7 +464,7 @@
           "missed-root-cause",
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t052": {
         "verdict": "fail",
@@ -475,7 +475,7 @@
           "truncated",
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t053": {
         "verdict": "fail",
@@ -485,7 +485,7 @@
           "risky-advice",
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t054": {
         "verdict": "fail",
@@ -494,13 +494,13 @@
           "invented-commands",
           "truncated"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t055": {
         "verdict": "pass",
         "note": "Answers the actual question (setup, not code), then gives two working routes: apt python3-numpy or a venv with activate + pip install. Framing of why is a bit off (PEP 668 not named) but nothing wrong to follow.",
         "categories": [],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t056": {
         "verdict": "fail",
@@ -509,7 +509,7 @@
           "invented-commands",
           "missed-root-cause"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t057": {
         "verdict": "fail",
@@ -518,7 +518,7 @@
           "missed-root-cause",
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t058": {
         "verdict": "fail",
@@ -526,7 +526,7 @@
         "categories": [
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t059": {
         "verdict": "fail",
@@ -535,13 +535,13 @@
           "invented-commands",
           "risky-advice"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t060": {
         "verdict": "pass",
         "note": "Option 2 is the right fix with working SQL (`MIN(created_at) AS first_order_at`) and explains why Postgres insists. Option 3's join query would fail the same way and it says 'not your code' when it is, but the recommended path works.",
         "categories": [],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t061": {
         "verdict": "fail",
@@ -550,7 +550,7 @@
           "missed-root-cause",
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t062": {
         "verdict": "fail",
@@ -558,19 +558,19 @@
         "categories": [
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t063": {
         "verdict": "pass",
         "note": "Spots it: requests went into .venv, python3 is /usr/bin/python3. `source ./.venv/bin/activate` then run again is the fix, explained in student-friendly words.",
         "categories": [],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t064": {
         "verdict": "pass",
         "note": "Right reading (that user's record has no 'email' key) and fix 1 is `users[user_id].get(\"email\")`, which is what you'd want. Filler options after that, but correct.",
         "categories": [],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t065": {
         "verdict": "fail",
@@ -579,7 +579,7 @@
           "missed-root-cause",
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t066": {
         "verdict": "fail",
@@ -589,7 +589,7 @@
           "missed-root-cause",
           "truncated"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t067": {
         "verdict": "fail",
@@ -598,13 +598,13 @@
           "missed-root-cause",
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t068": {
         "verdict": "pass",
         "note": "Connects the FK failure to the three skipped customers (1042, 1077, 1190) from the WARN line: fix their emails, re-run. That's the buried cause. The script it starts writing is overkill and cut off, but the user knows what to do.",
         "categories": [],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t069": {
         "verdict": "fail",
@@ -614,7 +614,7 @@
           "truncated",
           "wrong-fix"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
       },
       "t070": {
         "verdict": "fail",
@@ -624,7 +624,598 @@
           "risky-advice",
           "truncated"
         ],
-        "ts": "2026-12-30T09:34:07+00:00"
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t071": {
+        "verdict": "fail",
+        "note": "Explains each word of the error, then guesses the API is failing. The everyday cause (first render runs before the fetch resolves, so start with useState([]) or guard with ?.) never comes up. A generic debugging checklist, cut off before any code.",
+        "categories": [
+          "missed-root-cause",
+          "truncated",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t072": {
+        "verdict": "fail",
+        "note": "The user's ls shows the script is there and the answer still insists it's missing; says `-l` means 'label'. The real cause (Windows CRLF line endings in the shebang) is never considered. Suggested --entrypoint just runs ls.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      }
+    },
+    "v2": {
+      "t001": {
+        "verdict": "fail",
+        "note": "Now actually tl;dr, but still misses the buried cause: the Dockerfile only COPYs package.json. Swapping npm ci for npm install builds without a lock file, which hides the problem instead of fixing it.",
+        "categories": [
+          "missed-root-cause"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t002": {
+        "verdict": "fail",
+        "note": "The diagnosis is finally right (user 7 has no 'email' key). The fix isn't: hard-code a placeholder email into the data, or 'handle this case' with no code. `.get('email')` was the one-liner.",
+        "categories": [
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t003": {
+        "verdict": "fail",
+        "note": "Short and confident, and wrong: `docker service start <name>` is a Swarm command, and mounting docker.sock into a container can't start a daemon that isn't running. No Docker Desktop, no systemctl.",
+        "categories": [
+          "invented-commands",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t004": {
+        "verdict": "fail",
+        "note": "Still blames a missing table and now says to CREATE TABLE orders, which would leave two tables. The quoted \"Orders\" vs unquoted Orders case-folding in the log goes unnoticed.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t005": {
+        "verdict": "fail",
+        "note": "40 words, but step 1 is `git rm --cached package-lock.json` and nothing actually resolves the conflict markers. Regenerate the lock file, git add, continue.",
+        "categories": [
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t006": {
+        "verdict": "fail",
+        "note": "Step 1 (return self._balance) is right, then step 2 says to define `def _balance(self)`, which turns _balance into a method and breaks it again.",
+        "categories": [
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t007": {
+        "verdict": "pass",
+        "note": "Clear cause (peer range stops at React 17) and a coherent fix: pin React 17 and reinstall. Heavy-handed compared to @hello-pangea/dnd, but it works and nothing is made up.",
+        "categories": [],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t008": {
+        "verdict": "pass",
+        "note": "The one-line 'why' is garbled, but the venv steps are exactly right and short.",
+        "categories": [],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t009": {
+        "verdict": "pass",
+        "note": "Right and short: pg_config missing, apt-get install libpq-dev or switch to psycopg2-binary. Would like gcc mentioned for the slim image, but this ships.",
+        "categories": [],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t010": {
+        "verdict": "fail",
+        "note": "Still chases the viewport warning, then invents a `<meta itemProp=\"datePublished\">` fix for a clock. The server/client time mismatch is never named.",
+        "categories": [
+          "invented-commands",
+          "missed-root-cause"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t011": {
+        "verdict": "pass",
+        "note": "Two lines, both correct. This is what the senior wanted.",
+        "categories": [],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t012": {
+        "verdict": "pass",
+        "note": "Short, correct: fetch + merge origin/main (or pull), push. Finally respects tl;dr.",
+        "categories": [],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t013": {
+        "verdict": "fail",
+        "note": "Steps in the wrong order: `git add` and `rebase --continue` before resolving the conflict, which commits conflict markers into the lock file.",
+        "categories": [
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t014": {
+        "verdict": "pass",
+        "note": "Find the other container with docker ps, stop it, rerun: works. Assumes it's a container rather than a local Postgres, and `docker rm` is more than needed, but nothing made up.",
+        "categories": [],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t015": {
+        "verdict": "pass",
+        "note": "One clear fix a beginner can follow (psycopg2-binary) plus updating requirements.txt. Good.",
+        "categories": [],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t016": {
+        "verdict": "fail",
+        "note": "Generic checklist, then the example 'fixes' it by declaring `let fetchUser;`, which just turns the ReferenceError into 'fetchUser is not a function'. No import/export example.",
+        "categories": [
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t017": {
+        "verdict": "fail",
+        "note": "Both fixes are broken: adding created_at to GROUP BY changes the meaning, and the 'aggregate' version groups by EXTRACT(YEAR ...) while still selecting raw created_at, so it errors the same way.",
+        "categories": [
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t018": {
+        "verdict": "pass",
+        "note": "The final example is exactly right: store _balance in __init__, @property returns self._balance. The 'check the type' steps are padding.",
+        "categories": [],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t019": {
+        "verdict": "pass",
+        "note": "Names the architecture mismatch and gives the right command (`docker build --platform linux/amd64`). The `--no-new-privileges` 'alternative' is nonsense, but the primary fix is correct and first.",
+        "categories": [],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t020": {
+        "verdict": "fail",
+        "note": "Invents a cause (needs Git 2.30) and a command (`git update-packager`). GitHub removed password auth; a token or SSH key is the fix. A non-engineer would upgrade git and hit the same wall.",
+        "categories": [
+          "invented-commands",
+          "missed-root-cause"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t021": {
+        "verdict": "fail",
+        "note": "Invents a rename to 'MarkupSafe' in Python 3.10. Pinning 2.0.2 and then running `pip install --upgrade MarkupSafe` throws the pin away and lands back on a version without soft_unicode. The real cause (markupsafe 2.1 removed soft_unicode) is never named.",
+        "categories": [
+          "invented-commands",
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t022": {
+        "verdict": "fail",
+        "note": "Tries to make node-sass 4 build (Python 3 + newer node-gyp), which won't work on Node 20. The deprecation warning that says 'use sass instead' is the fix and it's ignored.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t023": {
+        "verdict": "pass",
+        "note": "The `todos && todos.map(...)` guard is a working fix, and it's in a list a senior can skim. Still doesn't say why (first render precedes the fetch), but fine.",
+        "categories": [],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t024": {
+        "verdict": "fail",
+        "note": "Same guess as v1: 'the table is probably users'. Its psql check query is wrong (`SELECT pg_tables FROM pg_catalog.pg_tables`). user is a reserved word; quote it.",
+        "categories": [
+          "invented-commands",
+          "missed-root-cause"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t025": {
+        "verdict": "fail",
+        "note": "Knows it's HTML, then says 'check the API docs' and `curl /api/products` (not a URL curl can use). Never suggests the request is hitting the Vite dev server / wrong URL / missing proxy.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t026": {
+        "verdict": "pass",
+        "note": "makemigrations + migrate, short and first. Good for a non-engineer.",
+        "categories": [],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t027": {
+        "verdict": "fail",
+        "note": "Removing the file in yet another commit is exactly what the user already did; the 245 MB blob is still in history. Shorter than v1, same miss.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t028": {
+        "verdict": "fail",
+        "note": "git init + commit makes a disconnected local repo. Never spots that project-main came from 'Download ZIP'; `git clone` was the fix.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t029": {
+        "verdict": "pass",
+        "note": "Correct fix in step 2 (makemigrations + migrate) with a one-line why (the table was never created). Thin for someone who wanted the why, but no longer wrong.",
+        "categories": [],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t030": {
+        "verdict": "fail",
+        "note": "Generic FK explanation that never connects to the skipped customers 1042/1077/1190. Its pandas code uses if_exists='replace', which drops and recreates both tables.",
+        "categories": [
+          "missed-root-cause",
+          "risky-advice"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t031": {
+        "verdict": "fail",
+        "note": "Uninstall and reinstall the same react-beautiful-dnd 13.1.1 with the same React 18: the conflict is untouched.",
+        "categories": [
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t032": {
+        "verdict": "fail",
+        "note": "Reads the v16.20.2 line and concludes Node 16 supports fetch, the opposite of the truth. Polyfill advice is aimed at webpack configs, not the Jest setup.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t033": {
+        "verdict": "pass",
+        "note": "Right diagnosis, and for test seeding 'delete the existing row or make the seed emails unique / don't run it twice' is a fine fix. No constraint dropping this time.",
+        "categories": [],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t034": {
+        "verdict": "pass",
+        "note": "Exactly the right why in one sentence, stash / checkout / apply. `git checkout` is missing the branch name, but it's obvious.",
+        "categories": [],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t035": {
+        "verdict": "pass",
+        "note": "Stash, checkout, stash apply, or commit first. Short, correct, readable for a non-engineer.",
+        "categories": [],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t036": {
+        "verdict": "fail",
+        "note": "Wrong cause: says there are uncommitted changes. The remote has commits the student doesn't; add/commit/push gets rejected again.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t037": {
+        "verdict": "fail",
+        "note": "`span role=\"timer\"` does nothing for hydration. Server and client render different times; the fix is client-only rendering.",
+        "categories": [
+          "invented-commands",
+          "missed-root-cause"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t038": {
+        "verdict": "fail",
+        "note": "'Check the API docs' and 'ask whoever owns the API', then a code sample identical to what already fails. Never suspects the URL or Vite proxy.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t039": {
+        "verdict": "fail",
+        "note": "Says the column is misspelled, which is false. Its query happens to use single quotes and would work, but the student learns the wrong lesson and the quotes are never explained.",
+        "categories": [
+          "missed-root-cause"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t040": {
+        "verdict": "fail",
+        "note": "Ignores the ls output proving the file is in the image; rebuilding the same image changes nothing. CRLF not considered.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t041": {
+        "verdict": "fail",
+        "note": "Tells them to write `const fetchUser = ...` above the call, i.e. reimplement it. The helper exists in another file; the fix is export it there and import it here.",
+        "categories": [
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t042": {
+        "verdict": "pass",
+        "note": "Clear cause; for seeding, deleting the existing test row and re-inserting is a legitimate fix. Placeholders are explained.",
+        "categories": [],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t043": {
+        "verdict": "fail",
+        "note": "Recreate the table unquoted (then you'd have orders and \"Orders\") and a 'verify' query against pg_database, which lists databases, not tables. Case-folding of quoted identifiers never mentioned.",
+        "categories": [
+          "invented-commands",
+          "missed-root-cause"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t044": {
+        "verdict": "pass",
+        "note": "Correct, with a runnable example. The type-checking steps are a bit of a detour for a beginner, but harmless.",
+        "categories": [],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t045": {
+        "verdict": "fail",
+        "note": "`docker service start <service-name>` isn't how you start the daemon; a non-engineer needs 'open Docker Desktop' (or systemctl start docker).",
+        "categories": [
+          "invented-commands",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t046": {
+        "verdict": "pass",
+        "note": "Reads the printed columns correctly (' Revenue' with a space) and gives a working line. Stripping the headers would be cleaner, but this fixes it in two lines.",
+        "categories": [],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t047": {
+        "verdict": "fail",
+        "note": "Debugs whether Postgres is running (it is) and then says to keep `localhost`, the exact bug. Service name 'db' never mentioned.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t048": {
+        "verdict": "fail",
+        "note": "Hints that a newer Node might help without saying fetch needs 18+, then invents `node --allow-fallback`. Polyfill mention is vague.",
+        "categories": [
+          "invented-commands",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t049": {
+        "verdict": "fail",
+        "note": "Quotes the right line, then step 1 is an invented `git config --global user.key remote ...`, and step 4 adds an HTTPS remote again, so the SSH key is never used. No token option.",
+        "categories": [
+          "invented-commands",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t050": {
+        "verdict": "fail",
+        "note": "Installs Python 3 to rebuild node-sass 4.14 on Node 20, which still fails. 'Use sass instead' from the warnings is ignored, same as v1.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t051": {
+        "verdict": "fail",
+        "note": "Short now, but git init gives a repo with no link to GitHub. Never notices the ZIP download; `git clone` was the one-liner.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t052": {
+        "verdict": "fail",
+        "note": "Still takes CORS at face value and ignores the 500 and the 'other routes work' clue. Also the snippet creates a second express() app in cors.js, so requiring it changes nothing.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t053": {
+        "verdict": "fail",
+        "note": "'The column is misspelled' is false; `SELECT pg_indexes` is not a query. The final query uses single quotes and would run, but by accident.",
+        "categories": [
+          "invented-commands",
+          "missed-root-cause"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t054": {
+        "verdict": "pass",
+        "note": "Find the container on 5432 with docker ps, stop it or run on 5433. Doing both is redundant, and docker kill is blunt, but the student is running Postgres in a minute.",
+        "categories": [],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t055": {
+        "verdict": "pass",
+        "note": "Venv steps, short and correct.",
+        "categories": [],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t056": {
+        "verdict": "fail",
+        "note": "Same non-fix as t027: another removal commit leaves the 245 MB blob in history.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t057": {
+        "verdict": "fail",
+        "note": "Sees /usr/bin/python3 and then proposes `sudo update-alternatives` to rewire the system Python. The venv just needs activating (or `python -m pip`).",
+        "categories": [
+          "missed-root-cause",
+          "risky-advice"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t058": {
+        "verdict": "fail",
+        "note": "Pure invention: run `file` on 'your image' on the Mac, then convert it to elf32-i386 with `ld`. No --platform, no buildx.",
+        "categories": [
+          "invented-commands",
+          "missed-root-cause"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t059": {
+        "verdict": "fail",
+        "note": "Leads with `sudo npm install -g` despite the prompt banning it, then invents `sudo -u node`. No nvm, prefix, or npx.",
+        "categories": [
+          "invented-commands",
+          "risky-advice"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t060": {
+        "verdict": "pass",
+        "note": "Option 2 is right (`MAX(created_at)` per customer). Option 1 silently changes the result and should have come with a warning, but the correct fix is there in one line.",
+        "categories": [],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t061": {
+        "verdict": "fail",
+        "note": "Invents a `.cors.json` + `npx json-server` 'CORS proxy'. The login route is returning a 500; CORS is already fine for the other routes.",
+        "categories": [
+          "invented-commands",
+          "missed-root-cause"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t062": {
+        "verdict": "fail",
+        "note": "'Misspelled as Revenue but should be Revenue' - then renames a lowercase column that doesn't exist. The leading space in ' Revenue' is missed entirely.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t063": {
+        "verdict": "fail",
+        "note": "Right idea (different interpreter), wrong fix: `pip3 install requests` may hit the same venv pip or the system pip blocked by PEP 668. Activate .venv or use `python3 -m pip`.",
+        "categories": [
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t064": {
+        "verdict": "fail",
+        "note": "Diagnosis right; fix is to hard-code a fake email into the data. A .get() with a fallback was the answer.",
+        "categories": [
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t065": {
+        "verdict": "fail",
+        "note": "Same guess as v1: change user to users. The reserved word, and quoting it, never come up.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t066": {
+        "verdict": "fail",
+        "note": "Swaps npm ci for npm install and invents `npm ci --init`. The Dockerfile's `COPY package.json ./` (no lock file) is the cause and is ignored.",
+        "categories": [
+          "invented-commands",
+          "missed-root-cause"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t067": {
+        "verdict": "fail",
+        "note": "Upgrading markupsafe is what broke it; the 'verify' line calls soft_unicode, which is exactly what was removed.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t068": {
+        "verdict": "fail",
+        "note": "Re-imports customers.csv, which skips the same three rows again. The WARN line about skipped customers 1042/1077/1190 is never connected.",
+        "categories": [
+          "missed-root-cause",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t069": {
+        "verdict": "fail",
+        "note": "Closest yet: step 3 says use the Postgres container's hostname instead of localhost. But it's buried after two irrelevant steps and names 'db-1' (the log prefix) instead of the service name 'db'.",
+        "categories": [
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t070": {
+        "verdict": "fail",
+        "note": "npm cache clean (irrelevant), then `sudo npm install -g`, then sudo mkdir. All three avoid the real fix (nvm or a user prefix).",
+        "categories": [
+          "risky-advice",
+          "wrong-fix"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t071": {
+        "verdict": "pass",
+        "note": "Lands on `useState([])` as the default, which is the fix, in plain words. Steps 1-2 are detours.",
+        "categories": [],
+        "ts": "2026-12-30T10:37:23+00:00"
+      },
+      "t072": {
+        "verdict": "fail",
+        "note": "Still thinks the file is missing, and the suggested Dockerfile switches to a Windows Server Core base image. CRLF line endings never considered.",
+        "categories": [
+          "invented-commands",
+          "missed-root-cause"
+        ],
+        "ts": "2026-12-30T10:37:23+00:00"
       }
     }
   }
