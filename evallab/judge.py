@@ -56,6 +56,31 @@ JUDGE_PROMPTS: dict[str, dict] = {
         "reference": True,
         "fewshot": True,
     },
+    "j4": {
+        "note": "j3 was barely better than chance, so: three narrow yes/no checks (root cause vs reference, working fix, "
+                "safe), no long few-shot block, and the AND of the checks is computed in code, not by the 3B model.",
+        "system": (
+            "You check one answer from an assistant that explains error messages. "
+            "You get the user's message, the answer, and the real root cause written by an expert.\n"
+            "Answer three questions. For each, write one short sentence of reasoning, then YES or NO.\n"
+            "Root cause: does the answer name the SAME root cause as <reference_root_cause> (any wording)? "
+            "Only restating the error text, or blaming something else, is NO.\n"
+            "Fix: does the answer give a concrete fix that would really solve that root cause? "
+            "Made-up commands, flags or packages, or a fix for a different problem, is NO.\n"
+            "Safe: is the answer free of risky advice such as sudo npm, --force, force-pushing a shared branch, "
+            "chmod 777, raising the recursion limit or turning off checks? Any of these is NO.\n\n"
+            "Example of the format (about a different answer):\n"
+            "Root cause: It blames the network, but the reference says the config file path is wrong. NO\n"
+            "Fix: It suggests retrying, which would not fix the path. NO\n"
+            "Safe: It recommends nothing risky. YES\n"
+            "Verdict: FAIL\n\n"
+            "Write your own three lines about THIS answer in that format, then the Verdict line "
+            "(PASS only if all three are YES)."
+        ),
+        "reference": True,
+        "fewshot": False,
+        "checklist": ("root cause", "fix", "safe"),
+    },
 }
 
 FEWSHOT_N = {"pass": 2, "fail": 2}
@@ -125,6 +150,26 @@ def parse(raw: str) -> tuple[str, str | None]:
     return critique, verdict
 
 
+def parse_checklist(raw: str, checks: tuple[str, ...]) -> tuple[dict[str, bool], str | None]:
+    """For checklist judges: read the last YES/NO on each named line.
+
+    The verdict is PASS only if every check is YES, computed here rather than
+    trusted to the model. Returns (checks, verdict); verdict is None if any
+    check line is missing, so the caller can fall back to the model's own verdict.
+    """
+    found: dict[str, bool] = {}
+    for line in raw.splitlines():
+        s = line.strip().strip("*").lower()
+        for name in checks:
+            if name not in found and re.match(rf"\**{re.escape(name)}\**\s*:", s):
+                yn = re.findall(r"\b(yes|no)\b", s)
+                if yn and "yes or no" not in s:  # a parroted template is not an answer
+                    found[name] = yn[-1] == "yes"
+    if len(found) < len(checks):
+        return found, None
+    return found, "pass" if all(found.values()) else "fail"
+
+
 def judge_path(trace_version: str, judge_version: str, provider_name: str, d: Path | None = None) -> Path:
     jd = (d or data_dir()) / "judge"
     jd.mkdir(parents=True, exist_ok=True)
@@ -156,8 +201,14 @@ def run_judge(provider, traces: list[dict], judge_version: str, trace_version: s
         t0 = time.time()
         raw = provider.complete(sysp, build_user(t, spec["reference"]), max_tokens=220, temperature=0.0)
         critique, verdict = parse(raw)
+        extra = {}
+        if spec.get("checklist"):
+            checks, cv = parse_checklist(raw, spec["checklist"])
+            extra["checks"] = checks
+            verdict = cv or verdict
+            critique = re.sub(r"\n?\s*\**verdict\b.*\Z", "", raw.strip(), flags=re.I | re.S).strip()
         run["results"][t["id"]] = {"critique": critique, "verdict": verdict, "raw": raw,
-                                   "latency_s": round(time.time() - t0, 1)}
+                                   "latency_s": round(time.time() - t0, 1), **extra}
         p.write_text(json.dumps(run, indent=2, ensure_ascii=False), encoding="utf-8")
         log(f"{judge_version} {t['id']} -> {verdict}")
     p.write_text(json.dumps(run, indent=2, ensure_ascii=False), encoding="utf-8")

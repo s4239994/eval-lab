@@ -44,7 +44,7 @@ def test_full_pipeline(tmp_path, monkeypatch):
     v1 = rep["versions"]["v1"]
     assert v1["n_labeled"] == 20
     hist = rep["alignment"]["history"]
-    assert [h["version"] for h in hist] == ["j1", "j2", "j3"]
+    assert [h["version"] for h in hist] == ["j1", "j2", "j3", "j4"]
     # fake judge uses the same rule as our fake labels -> perfect agreement
     for h in hist:
         for m in h["splits"].values():
@@ -52,6 +52,6 @@ def test_full_pipeline(tmp_path, monkeypatch):
     assert "corrected_pass_rate" in v1["judge"]
 
     b = build_bundle("fake", tmp_path)
-    assert set(b["judge"]["v1"]) == {"j1", "j2", "j3"}
+    assert set(b["judge"]["v1"]) == {"j1", "j2", "j3", "j4"}
     rp, bp = write_outputs("fake", tmp_path, web_dir=tmp_path / "web")
     assert json.loads(bp.read_text(encoding="utf-8"))["report"]["versions"]["v1"]["n_traces"] == 20

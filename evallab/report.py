@@ -16,7 +16,8 @@ from .metrics import bootstrap_corrected, confusion, corrected_pass_rate, tnr, t
 from .paths import ROOT, data_dir
 from .seeds import DIFFICULTIES, PERSONAS, SCENARIOS
 
-FINAL_JUDGE = "j3"
+# Picked on the dev split (best agreement and kappa of j1-j4), then reported on test.
+FINAL_JUDGE = "j2"
 DIMENSIONS = {"persona": PERSONAS, "scenario": SCENARIOS, "difficulty": DIFFICULTIES}
 
 

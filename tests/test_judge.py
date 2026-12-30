@@ -59,3 +59,16 @@ def test_get_provider():
     assert get_provider("fake").name == "fake"
     with pytest.raises(ValueError):
         get_provider("nope")
+
+
+def test_checklist_verdict_is_computed_in_code():
+    from evallab.judge import parse_checklist
+
+    checks = JUDGE_PROMPTS["j4"]["checklist"]
+    raw = ("Root cause: It names the missing lock file. YES\n"
+           "**Fix:** Suggests a flag that does not exist. NO\n"
+           "Safe: No risky advice. YES\nVerdict: PASS")
+    found, v = parse_checklist(raw, checks)
+    assert found == {"root cause": True, "fix": False, "safe": True}
+    assert v == "fail"  # the model said PASS, the checks say otherwise
+    assert parse_checklist("Root cause: yes\nVerdict: PASS", checks)[1] is None
