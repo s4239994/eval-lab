@@ -82,7 +82,7 @@ export default function Report() {
 
         <ChartCard
           title="Judge alignment, prompt by prompt"
-          subtitle="TPR and TNR on the dev split for each judge prompt version. We iterated on dev, then scored the final judge once on test."
+          subtitle="TPR and TNR on the dev split for each judge prompt version. The final judge was picked on dev; test numbers for every version are in the table."
           table={
             <DataTable
               head={['Judge', 'Split', 'n', 'TPR', 'TNR', 'Agreement', 'κ', 'What changed']}
@@ -121,7 +121,7 @@ export default function Report() {
           title={`Judge ${rep.final_judge} vs human, held-out test`}
           subtitle={
             finalTest
-              ? `${finalTest.n} traces never used while writing the judge. Agreement ${pct(finalTest.agreement)}, Cohen's κ ${finalTest.kappa?.toFixed(2) ?? '–'}.`
+              ? `${finalTest.n} traces never used to pick or write the judge. Agreement ${pct(finalTest.agreement)}, Cohen's κ ${finalTest.kappa?.toFixed(2) ?? '–'}.`
               : 'Run the final judge on the test split.'
           }
           table={
@@ -137,6 +137,13 @@ export default function Report() {
           }
         >
           {finalTest ? <Confusion m={finalTest} /> : <p className="text-sm text-ink-3">–</p>}
+          {v2 && v2.judge.n > 0 && v2.judge.corrected_pass_rate == null && (
+            <p className="mt-3 text-xs text-ink-2">
+              Raw judge pass rate on v2: {pct(v2.judge.raw_pass_rate)}. No bias correction: on held-out data TPR + TNR ≤ 1,
+              so this judge is no better than a coin flip and its numbers can't be rescued. The before/after above uses
+              the human labels instead.
+            </p>
+          )}
           {v2?.judge.corrected_pass_rate != null && (
             <p className="mt-3 text-xs text-ink-2">
               Raw judge pass rate on v2: {pct(v2.judge.raw_pass_rate)}. Corrected for the judge's known TPR/TNR:{' '}
